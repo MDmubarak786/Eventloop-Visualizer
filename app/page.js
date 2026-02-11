@@ -57,16 +57,16 @@ const App = () => {
   return (
     <div className="h-screen flex flex-col bg-background">
       {/* Header */}
-      <header className="border-b bg-background px-6 py-4">
+      <header className="border-b bg-background px-4 md:px-6 py-3 md:py-4">
         <div className="flex items-center justify-between max-w-7xl mx-auto">
           <div>
-            <h1 className="text-2xl font-bold">EventLoop.dev</h1>
-            <p className="text-sm text-muted-foreground">
+            <h1 className="text-xl md:text-2xl font-bold">EventLoop.dev</h1>
+            <p className="text-xs md:text-sm text-muted-foreground hidden sm:block">
               Interactive JavaScript Event Loop Visualizer
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <div className="text-right text-sm">
+            <div className="text-right text-xs md:text-sm hidden md:block">
               <p className="font-medium">Learn JavaScript Async</p>
               <p className="text-muted-foreground text-xs">See the magic happen in real-time</p>
             </div>
