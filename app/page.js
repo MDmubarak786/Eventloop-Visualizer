@@ -76,58 +76,58 @@ const App = () => {
 
       {/* Main Content */}
       <div className="flex-1 overflow-hidden">
-        <div className="h-full max-w-7xl mx-auto p-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-full">
+        <div className="h-full max-w-7xl mx-auto p-3 md:p-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 h-full">
             {/* Left Panel - Code Editor */}
-            <div className="flex flex-col h-full">
+            <div className="flex flex-col h-full min-h-[300px] lg:min-h-0">
               <div className="mb-2">
-                <h2 className="text-lg font-semibold">Code Editor</h2>
-                <p className="text-sm text-muted-foreground">
+                <h2 className="text-base md:text-lg font-semibold">Code Editor</h2>
+                <p className="text-xs md:text-sm text-muted-foreground">
                   Write or load JavaScript code to visualize
                 </p>
               </div>
-              <div className="flex-1 min-h-0">
+              <div className="flex-1 min-h-[250px] lg:min-h-0">
                 <CodeEditor value={code} onChange={setCode} />
               </div>
             </div>
 
             {/* Right Panel - Visualizations */}
-            <div className="flex flex-col h-full">
+            <div className="flex flex-col h-full min-h-[600px] lg:min-h-0">
               <div className="mb-2">
-                <h2 className="text-lg font-semibold">Execution Visualization</h2>
-                <p className="text-sm text-muted-foreground">
+                <h2 className="text-base md:text-lg font-semibold">Execution Visualization</h2>
+                <p className="text-xs md:text-sm text-muted-foreground">
                   Watch how JavaScript processes your code
                 </p>
               </div>
               <div className="flex-1 min-h-0 overflow-auto">
-                <div className="grid grid-cols-2 gap-4 h-full">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
                   {/* Call Stack */}
-                  <div className="min-h-[280px]">
+                  <div className="min-h-[200px] md:min-h-[280px]">
                     <CallStack />
                   </div>
 
                   {/* Web APIs */}
-                  <div className="min-h-[280px]">
+                  <div className="min-h-[200px] md:min-h-[280px]">
                     <WebAPIs />
                   </div>
 
                   {/* Callback Queue */}
-                  <div className="min-h-[280px]">
+                  <div className="min-h-[200px] md:min-h-[280px]">
                     <CallbackQueue />
                   </div>
 
                   {/* Microtask Queue */}
-                  <div className="min-h-[280px]">
+                  <div className="min-h-[200px] md:min-h-[280px]">
                     <MicrotaskQueue />
                   </div>
 
                   {/* Event Loop Indicator */}
-                  <div className="min-h-[280px]">
+                  <div className="min-h-[200px] md:min-h-[280px]">
                     <EventLoopIndicator />
                   </div>
 
                   {/* Console Output */}
-                  <div className="min-h-[280px]">
+                  <div className="min-h-[200px] md:min-h-[280px]">
                     <ConsoleOutput />
                   </div>
                 </div>
