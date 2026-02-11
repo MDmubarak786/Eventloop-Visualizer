@@ -19,43 +19,46 @@ const ExecutionControls = ({ onRun, onReset, onOpenExamples }) => {
   };
 
   return (
-    <div className="border-t bg-background p-4">
-      <div className="flex items-center gap-4 max-w-7xl mx-auto">
+    <div className="border-t bg-background p-3 md:p-4">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 md:gap-4 max-w-7xl mx-auto">
         {/* Main Controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
           <Button
             onClick={onRun}
             disabled={isRunning}
-            className="gap-2"
+            className="gap-2 flex-1 sm:flex-none"
+            size="sm"
           >
             <Play className="h-4 w-4" />
-            Run
+            <span className="hidden sm:inline">Run</span>
           </Button>
 
           <Button
             onClick={handlePauseResume}
             disabled={!isRunning}
             variant="outline"
-            className="gap-2"
+            className="gap-2 flex-1 sm:flex-none"
+            size="sm"
           >
             <Pause className="h-4 w-4" />
-            {isPaused ? 'Resume' : 'Pause'}
+            <span className="hidden sm:inline">{isPaused ? 'Resume' : 'Pause'}</span>
           </Button>
 
           <Button
             onClick={onReset}
             variant="outline"
-            className="gap-2"
+            className="gap-2 flex-1 sm:flex-none"
+            size="sm"
           >
             <RotateCcw className="h-4 w-4" />
-            Reset
+            <span className="hidden sm:inline">Reset</span>
           </Button>
         </div>
 
-        <Separator orientation="vertical" className="h-8" />
+        <Separator orientation="vertical" className="h-8 hidden sm:block" />
 
         {/* Speed Control */}
-        <div className="flex items-center gap-3 flex-1 max-w-xs">
+        <div className="flex items-center gap-3 flex-1 max-w-full sm:max-w-xs">
           <span className="text-sm font-medium whitespace-nowrap">Speed:</span>
           <Slider
             value={[speed]}
@@ -70,13 +73,14 @@ const ExecutionControls = ({ onRun, onReset, onOpenExamples }) => {
           </Badge>
         </div>
 
-        <Separator orientation="vertical" className="h-8" />
+        <Separator orientation="vertical" className="h-8 hidden sm:block" />
 
         {/* Examples Button */}
         <Button
           onClick={onOpenExamples}
           variant="outline"
-          className="gap-2 ml-auto"
+          className="gap-2 w-full sm:w-auto sm:ml-auto"
+          size="sm"
         >
           <BookOpen className="h-4 w-4" />
           Examples
